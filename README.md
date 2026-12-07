@@ -15,7 +15,7 @@ Any Copilot Studio admin can add OpenAccountants as an MCP server directly. No c
 3. Enter:
    - **Server name:** `OpenAccountants`
    - **Server URL:** `https://www.openaccountants.com/api/mcp`
-   - **Authentication:** Tool calls allow limited guest use, then need a free OpenAccountants sign-in (OAuth 2.0, per the [server card](https://www.openaccountants.com/.well-known/mcp/server-card.json)). Check that the authentication setting you choose completes that sign-in.
+   - **Authentication:** Tool calls allow limited guest use, then need a free OpenAccountants sign-in (OAuth 2.0, per the [server card](https://www.openaccountants.com/.well-known/mcp/server-card.json)). The bundled `certification-package/apiDefinition.swagger.json` and `apiProperties.json` omit OAuth `securityDefinitions` (guest-tier access only); configure OAuth 2.0 in Copilot Studio / Power Platform if you need signed-in access beyond guest limits.
    - **Description:** *Tax skills with sources and published review status via OpenAccountants MCP.*
 4. Click **Add**. The Copilot Studio wizard discovers the 6 hosted tools and their schemas. Select the read and calculation tools the agent needs: `start`, `get_skill`, `get_deadlines`, `validate_vat_number` and `compute`. Only expose `share_with_openaccountants` in a workflow that sends anonymised notes or requests paid accountant review at the user's explicit request and with their agreement to share the specified information.
 5. Save and publish your agent.
