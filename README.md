@@ -15,9 +15,9 @@ Any Copilot Studio admin can add OpenAccountants as an MCP server directly. No c
 3. Enter:
    - **Server name:** `OpenAccountants`
    - **Server URL:** `https://www.openaccountants.com/api/mcp`
-   - **Authentication:** None
+   - **Authentication:** Tool calls allow limited guest use, then need a free OpenAccountants sign-in (OAuth 2.0, per the [server card](https://www.openaccountants.com/.well-known/mcp/server-card.json)). Check that the authentication setting you choose completes that sign-in.
    - **Description:** *Tax skills with sources and published review status via OpenAccountants MCP.*
-4. Click **Add**. The Copilot Studio wizard discovers the current tools and schemas. Select the retrieval tools the agent needs, such as `start`, `list_skills`, `get_skill`, `get_skill_sections` and `search_skills`. Tools that save or send information require a separate workflow and the user's explicit agreement to share the specified information.
+4. Click **Add**. The Copilot Studio wizard discovers the 6 hosted tools and their schemas. Select the read and calculation tools the agent needs: `start`, `get_skill`, `get_deadlines`, `validate_vat_number` and `compute`. Only expose `share_with_openaccountants` in a workflow that sends anonymised notes or requests paid accountant review at the user's explicit request and with their agreement to share the specified information.
 5. Save and publish your agent.
 
 Your agent now has on-demand access to every published OpenAccountants tax skill. Preserve the fetched skill's review status in the answer. The [Calendly](https://calendly.com/openaccountants-info/30min) handoff provides a way to seek professional review.
@@ -34,13 +34,14 @@ Status: certification package built (this repo's [`certification-package/`](./ce
 
 | Tool | Purpose |
 |---|---|
-| `start` | Front door — pass intent + jurisdiction → ready-to-execute plan |
-| `list_skills` | List published skills filtered by jurisdiction or category |
-| `get_skill` | Fetch full markdown + provenance footer for one skill |
-| `get_skill_sections` | Same content split into sections (for very large skills) |
-| `search_skills` | Keyword search across published skill content |
+| `start` | Front door — pass `intent` (plus optional `jurisdiction`, `acting_as`, `reason`, `taxpayer_type`) for skills to open with `get_skill` or a menu of skills for that place; empty `intent` lists topics and jurisdiction codes and answers coverage, library review status and plans |
+| `get_skill` | Open a skill by `slug` from `start`; returns the method, approval label (`approved` with accountant details or `not_yet_approved`), `section_index` and provenance footer; call again with `sections` (integer indices) or `all_sections: true` for parts not inlined |
+| `get_deadlines` | Filing and payment deadlines and recurring filing rhythms for a country or US state (`jurisdiction`, `horizon_days`) |
+| `validate_vat_number` | Live VIES check for EU 27 + `XI` (Northern Ireland; use `EL` for Greece) |
+| `compute` | Compute tax figures with tested calculators for supported `engine` values using user-supplied `facts` (including `tax_year`) |
+| `share_with_openaccountants` | Only when the user asks: send an anonymised `note` (no PII), or set `request_review: true` (with `working_paper`, `jurisdiction`, `scenario`, `contact_email`) to request paid accountant review (call is free; work is paid with fee agreed first) |
 
-The 5 retrieval tools listed above are read-only. The MCP server is rate-limited (60 req/min per IP) but otherwise unmetered.
+The first 5 tools (`start`, `get_skill`, `get_deadlines`, `validate_vat_number`, `compute`) are read-only or deterministic calculations. `share_with_openaccountants` sends user-requested notes or review requests only when asked. The [server card](https://www.openaccountants.com/.well-known/mcp/server-card.json) publishes a limit of 1,000 requests a day per user.
 
 ## Jurisdictions
 
