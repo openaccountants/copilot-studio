@@ -45,8 +45,10 @@ Per [Microsoft's Verified Publisher certification process](https://learn.microso
 | Publisher | Glimpse Ltd (OpenAccountants) |
 | Publisher type | Verified Publisher (we own the underlying MCP server) |
 | API endpoint | `https://www.openaccountants.com/api/mcp` |
-| Authentication | None (public, read-only, rate-limited) |
+| Authentication | Bundled swagger/properties omit OAuth `securityDefinitions` (unauthenticated guest-tier use only); configure OAuth 2.0 per the server card for signed-in access beyond guest limits; rate-limited |
 | Transport | Streamable HTTP (JSON-RPC 2.0) |
+| MCP tools (v1.5.0) | `start`, `get_skill`, `get_deadlines`, `validate_vat_number`, `compute` (read/compute) and `share_with_openaccountants` (only when the user asks) |
+| Skill review status | Per-skill (`approved` with accountant details vs `not_yet_approved`); not all skills are accountant-reviewed |
 | Categories | Productivity, Finance, AI |
 | Privacy policy | `https://www.openaccountants.com/privacy` |
 | Support email | `info@openaccountants.com` |
